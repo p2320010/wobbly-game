@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, height=device-height, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>WOBBLY BRAWL</title>
+    <style>
+      html, body {
+        width: 100%;
+        height: 100%;
+        margin: 0;
+        padding: 0;
+        overflow: hidden;
+        background: #121728;
+        touch-action: none;
+        -webkit-user-select: none;
+        user-select: none;
+      }
+      #unity-canvas {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        background: #121728;
+        touch-action: none;
+      }
+      #loading-overlay {
+        position: fixed;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        background: #121728;
+        color: #ffd83a;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        z-index: 10;
+      }
+      #loading-title {
+        font-size: 28px;
+        font-weight: 800;
+        letter-spacing: 2px;
+        margin-bottom: 20px;
+      }
+      #bar-bg {
+        width: min(280px, 72vw);
+        height: 14px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.16);
+        overflow: hidden;
+      }
+      #bar-fill {
+        width: 0%;
+        height: 100%;
+        background: linear-gradient(90deg, #ff4b5c, #ffd83a);
+        transition: width 0.15s ease;
+      }
+    </style>
+  </head>
+  <body>
+    <canvas id="unity-canvas" tabindex="-1"></canvas>
+    <div id="loading-overlay">
+      <div id="loading-title">WOBBLY BRAWL</div>
+      <div id="bar-bg"><div id="bar-fill"></div></div>
+    </div>
+    <script src="Build/wobbly.loader.js"></script>
+    <script>
+      var barFill = document.querySelector("#bar-fill");
+      var overlay = document.querySelector("#loading-overlay");
+
+      createUnityInstance(document.querySelector("#unity-canvas"), {
+        arguments: [],
+        dataUrl: "Build/wobbly.data",
+        frameworkUrl: "Build/wobbly.framework.js",
+        codeUrl: "Build/wobbly.wasm",
+        streamingAssetsUrl: "StreamingAssets",
+        companyName: "DefaultCompany",
+        productName: "Wobbly Overtime",
+        productVersion: "1.0",
+      }, (progress) => {
+        barFill.style.width = Math.round(progress * 100) + "%";
+      }).then((unityInstance) => {
+        overlay.style.display = "none";
+      }).catch((message) => {
+        alert(message);
+      });
+    </script>
+  </body>
+</html>
