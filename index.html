@@ -63,20 +63,21 @@
       <div id="loading-title">WOBBLY BRAWL</div>
       <div id="bar-bg"><div id="bar-fill"></div></div>
     </div>
-    <script src="Build/wobbly.loader.js"></script>
+    <script src="Build/wobbly.loader.js?v=2"></script>
     <script>
       var barFill = document.querySelector("#bar-fill");
       var overlay = document.querySelector("#loading-overlay");
 
       createUnityInstance(document.querySelector("#unity-canvas"), {
         arguments: [],
-        dataUrl: "Build/wobbly.data",
-        frameworkUrl: "Build/wobbly.framework.js",
-        codeUrl: "Build/wobbly.wasm",
+        dataUrl: "Build/wobbly.data?v=2",
+        frameworkUrl: "Build/wobbly.framework.js?v=2",
+        codeUrl: "Build/wobbly.wasm?v=2",
         streamingAssetsUrl: "StreamingAssets",
         companyName: "DefaultCompany",
         productName: "Wobbly Overtime",
         productVersion: "1.0",
+        devicePixelRatio: Math.min(window.devicePixelRatio || 1, 1.5),
       }, (progress) => {
         barFill.style.width = Math.round(progress * 100) + "%";
       }).then((unityInstance) => {
